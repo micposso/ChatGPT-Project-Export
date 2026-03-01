@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Test data / generated output
+*.zip
+!lib/*.zip
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Chrome extension — packed artifacts
+*.crx
+*.pem

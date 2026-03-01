@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatGPT Project Exporter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="../icons/icon48.png" alt="ChatGPT Project Exporter" width="24" height="24" />
+        <span>Project Exporter</span>
+      </div>
+    </header>
+
+    <!-- State: idle -->
+    <div id="state-idle" class="state">
+      <div class="icon-wrap idle-icon">📂</div>
+      <p class="state-text">Navigate to a ChatGPT Project to enable export.</p>
+      <p class="state-hint">Open ChatGPT, select a project from the sidebar, then click this button again.</p>
+    </div>
+
+    <!-- State: ready -->
+    <div id="state-ready" class="state hidden">
+      <div class="icon-wrap ready-icon">✅</div>
+      <p class="state-label">Project detected:</p>
+      <p class="project-title" id="project-title-display">—</p>
+      <button id="btn-export" class="btn btn-primary">
+        <span>Download Project ZIP</span>
+      </button>
+    </div>
+
+    <!-- State: loading -->
+    <div id="state-loading" class="state hidden">
+      <div class="spinner"></div>
+      <p class="state-text" id="loading-message">Preparing export…</p>
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label"></span>
+      </div>
+    </div>
+
+    <!-- State: error -->
+    <div id="state-error" class="state hidden">
+      <div class="icon-wrap error-icon">⚠️</div>
+      <p class="state-text error-text" id="error-message">An error occurred.</p>
+      <button id="btn-retry" class="btn btn-secondary">Try Again</button>
+    </div>
+
+    <!-- State: success -->
+    <div id="state-success" class="state hidden">
+      <div class="icon-wrap success-icon">🎉</div>
+      <p class="state-text">ZIP downloaded successfully!</p>
+      <p class="state-hint" id="success-details"></p>
+      <button id="btn-another" class="btn btn-secondary">Export Again</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
